@@ -1,1 +1,50 @@
-/* add global styles that can be loaded post LCP here */
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+
+  to { transform: scaleX(1); }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 40;
+  block-size: 0.2rem;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: reading-progress linear both;
+  animation-timeline: scroll();
+}
+
+@supports (animation-timeline: view()) {
+  main > .section:not(.hero) > div {
+    animation: section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    transform: none;
+  }
+
+  main > .section:not(.hero) > div {
+    animation: none;
+  }
+}

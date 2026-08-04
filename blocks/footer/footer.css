@@ -1,20 +1,81 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  position: relative;
+  border-block-start: 1px solid var(--line-dark);
+  background: var(--ink);
+  color: var(--paper-bright);
+  font-size: var(--body-font-size-s);
+  overflow: clip;
+}
+
+footer::after {
+  content: "REFRAMED";
+  position: absolute;
+  inset-inline-end: -0.04em;
+  inset-block-end: -0.2em;
+  color: rgb(255 255 255 / 3%);
+  font-family: var(--heading-font-family);
+  font-size: clamp(6rem, 20vw, 18rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  pointer-events: none;
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  position: relative;
+  z-index: 1;
+  inline-size: min(calc(100% - 2rem), var(--content-max));
+  min-block-size: 28rem;
+  margin-inline: auto;
+  padding-block: var(--space-xl);
 }
 
 footer .footer p {
+  max-inline-size: 42rem;
   margin: 0;
+  color: rgb(251 250 246 / 62%);
 }
 
-@media (width >= 900px) {
+footer .footer p:first-child {
+  margin-block-end: var(--space-l);
+  color: var(--paper-bright);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+footer .footer p:nth-child(3) {
+  margin-block-start: var(--space-xl);
+  color: var(--signal);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+footer .footer p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-block-start: var(--space-xl);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+footer .footer a:any-link {
+  color: var(--paper-bright);
+  text-decoration: none;
+}
+
+footer .footer a:hover {
+  color: var(--signal);
+}
+
+@media (width >= 56.25em) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    inline-size: min(calc(100% - 5rem), var(--content-max));
   }
 }
