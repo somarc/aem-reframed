@@ -11,6 +11,13 @@
   overflow: visible;
 }
 
+/* Dark guide surfaces flip the focus ring to signal for visibility. */
+.guide-breadcrumb,
+.guide-page main > .section:first-of-type,
+.guide-page main > .section.guide-continuation {
+  --focus-ring: var(--signal);
+}
+
 .guide-breadcrumb {
   position: relative;
   z-index: 4;
@@ -631,5 +638,14 @@
   .guide-pager-next {
     text-align: end;
     align-items: end;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Background-drawn grids and accent bars need real borders to survive. */
+  .guide-definition,
+  .guide-page main .guide-content-list > li,
+  .guide-pager a:any-link {
+    border: 1px solid CanvasText;
   }
 }

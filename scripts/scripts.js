@@ -279,7 +279,11 @@ async function decorateGuideNavigation(main, header) {
 
   const chapterNav = document.createElement('details');
   chapterNav.className = 'guide-chapters';
-  chapterNav.open = window.matchMedia('(min-width: 900px)').matches;
+  const desktopNav = window.matchMedia('(min-width: 900px)');
+  chapterNav.open = desktopNav.matches;
+  desktopNav.addEventListener('change', ({ matches }) => {
+    chapterNav.open = matches;
+  });
   const summary = document.createElement('summary');
   summary.innerHTML = `<span>Migration path</span><span>${String(currentIndex + 1).padStart(2, '0')} / ${chapters.length}</span>`;
   chapterNav.append(summary);

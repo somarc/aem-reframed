@@ -41,7 +41,7 @@
 }
 
 .cards .cards-card-body > p:first-child {
-  color: rgb(16 16 15 / 55%);
+  color: rgb(16 16 15 / 66%);
   font-family: var(--mono-font-family);
   font-size: var(--body-font-size-xs);
   font-weight: 700;
@@ -168,9 +168,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cards > ul > li,
-  .principles .cards > ul > li::before {
-    transition-duration: 0.01ms;
+@media (forced-colors: active) {
+  /* The 1px-gap grid is drawn with backgrounds; keep cell structure visible. */
+  .cards > ul > li {
+    border: 1px solid CanvasText;
   }
 }

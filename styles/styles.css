@@ -21,6 +21,7 @@
   --text-color: var(--ink);
   --link-color: #3151d3;
   --link-hover-color: #152b89;
+  --focus-ring: var(--ink);
   --body-font-family: roboto, roboto-fallback, arial, sans-serif;
   --heading-font-family: roboto-condensed, roboto-condensed-fallback, arial, sans-serif;
   --mono-font-family: "SFMono-Regular", consolas, "Liberation Mono", monospace;
@@ -130,6 +131,11 @@ blockquote {
   margin-block: 0;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 p + p,
 p + ul,
 p + ol,
@@ -182,9 +188,17 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 0.2rem solid var(--signal);
+button:focus-visible,
+summary:focus-visible {
+  outline: 0.2rem solid var(--focus-ring);
   outline-offset: 0.25rem;
+}
+
+/* The focus ring adapts to surface tone: ink on paper, signal on ink. */
+header,
+footer,
+main > .section.operations {
+  --focus-ring: var(--signal);
 }
 
 p.button-wrapper {
@@ -343,6 +357,7 @@ main > .section.concept-bridge {
 
 main > .section.concept-bridge::before {
   content: "A responsibility is not its implementation.";
+  display: none;
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: -8rem;
@@ -505,6 +520,13 @@ main > .section.closing-question a.button:any-link {
   color: var(--ink);
 }
 
+/* On the signal field the generic hover fill would vanish; invert instead. */
+main > .section.closing-question a.button:not(.primary):hover,
+main > .section.closing-question a.button:not(.primary):focus-visible {
+  background: var(--ink);
+  color: var(--signal);
+}
+
 
 
 
@@ -513,10 +535,9 @@ main > .section.closing-question a.button:any-link {
     inline-size: min(calc(100% - 5rem), var(--content-max));
   }
 
-
-
-
-
+  main > .section.concept-bridge::before {
+    display: block;
+  }
 
   main > .section.experience .default-content-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.8fr);
@@ -559,12 +580,14 @@ main > .section.closing-question a.button:any-link {
     scroll-behavior: auto;
   }
 
+  /* !important so component-level transition shorthands cannot win the cascade. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -579,5 +602,10 @@ main > .section.closing-question a.button:any-link {
   a.button:any-link,
   button.button {
     border: 0.15rem solid ButtonText;
+  }
+
+  /* Hairline grids are drawn with backgrounds; restore structure with borders. */
+  main > .section.operations li {
+    border: 1px solid CanvasText;
   }
 }
