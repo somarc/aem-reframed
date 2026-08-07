@@ -5,6 +5,9 @@
 
 /* Guide shell: one progressive migration path, not ten disconnected pages. */
 .guide-page main {
+  --guide-wide: 62rem;
+  --guide-accent: var(--signal-deep);
+
   overflow: visible;
 }
 
@@ -139,6 +142,278 @@
   font-weight: 700;
 }
 
+.guide-page main > .section.guide-continuation .default-content-wrapper > p:first-child {
+  color: var(--signal);
+}
+
+.guide-page main > .section.guide-continuation .default-content-wrapper > p:not(:first-child, .button-wrapper) {
+  color: rgb(251 250 246 / 72%);
+}
+
+/* Authored default content becomes the visual language of the book. */
+.guide-page main > .guide-content-section {
+  overflow: clip;
+  background: var(--paper-bright);
+}
+
+.guide-page main > .guide-content-section[data-guide-tone="electric"] {
+  --guide-accent: #168da6;
+
+  background: color-mix(in oklab, var(--electric) 7%, var(--paper-bright));
+}
+
+.guide-page main > .guide-content-section[data-guide-tone="ember"] {
+  --guide-accent: #d74725;
+
+  background: color-mix(in oklab, var(--ember) 6%, var(--paper-bright));
+}
+
+.guide-page main > .guide-content-section::after {
+  content: var(--guide-section-number);
+  position: absolute;
+  inset-block-start: var(--space-l);
+  inset-inline-end: max(1rem, calc((100vw - var(--content-max)) / 2));
+  z-index: 0;
+  color: color-mix(in oklab, var(--guide-accent) 12%, transparent);
+  font-family: var(--heading-font-family);
+  font-size: clamp(8rem, 20vw, 18rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.7;
+  pointer-events: none;
+}
+
+.guide-page main > .guide-content-section > div {
+  z-index: 1;
+}
+
+.guide-page main > .section.guide-content-section > .default-content-wrapper {
+  max-inline-size: var(--guide-wide);
+}
+
+.guide-section-header {
+  position: relative;
+  max-inline-size: var(--reading-max);
+  margin-block-end: var(--space-xl);
+  padding-block-start: var(--space-s);
+}
+
+.guide-section-header::before {
+  content: "";
+  display: block;
+  inline-size: clamp(3rem, 8vw, 7rem);
+  block-size: 0.35rem;
+  margin-block-end: var(--space-l);
+  background: var(--guide-accent);
+}
+
+.guide-page main > .section.guide-content-section .guide-section-header > p:first-child {
+  margin-block-end: var(--space-m);
+  color: var(--guide-accent);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-page main > .section.guide-content-section .guide-section-header > p:first-child::before {
+  content: "●";
+  margin-inline-end: 0.65rem;
+}
+
+.guide-page main > .section.guide-content-section .guide-section-header > h2 + p:nth-child(3) {
+  max-inline-size: 55ch;
+  margin-block-start: var(--space-l);
+  color: var(--ink-muted);
+  font-size: clamp(1.1rem, 1.03rem + 0.35vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.guide-page main > .section.guide-content-section :where(.default-content-wrapper > p:not(.button-wrapper, .guide-note)) {
+  max-inline-size: 64ch;
+  color: var(--ink-muted);
+  line-height: 1.68;
+}
+
+.guide-page main > .section.guide-content-section :where(.default-content-wrapper > :is(
+  .guide-content-list,
+  .guide-definition-grid,
+  .guide-code,
+  .guide-quote
+) + p:not(.button-wrapper)) {
+  margin-block-start: var(--space-l);
+}
+
+.guide-page main > .section.guide-content-section .guide-content-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  inline-size: 100%;
+  margin: 0;
+  padding: 1px;
+  background: var(--line);
+  list-style: none;
+}
+
+.guide-page main > .section .guide-content-list > li {
+  position: relative;
+  max-inline-size: none;
+  min-block-size: 12rem;
+  padding: var(--space-l);
+  padding-block-start: calc(var(--space-l) + 2rem);
+  background: var(--paper-bright);
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.guide-content-list > li::before {
+  content: attr(data-item);
+  position: absolute;
+  inset-block-start: var(--space-m);
+  inset-inline-start: var(--space-l);
+  color: var(--guide-accent);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.guide-page main .guide-content-list > li::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 0.25rem;
+  background: var(--guide-accent);
+  transform: scaleY(0.16);
+  transform-origin: top center;
+  transition: transform 220ms ease-out;
+}
+
+.guide-page main .guide-content-list > li:hover::after {
+  transform: scaleY(1);
+}
+
+.guide-content-list > li > strong:first-child {
+  display: block;
+  max-inline-size: 22ch;
+  margin-block-end: var(--space-s);
+  color: var(--ink);
+  font-family: var(--heading-font-family);
+  font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.65rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.guide-content-list > li em {
+  color: var(--ink);
+}
+
+.guide-page main > .section .guide-content-list-ordered > li {
+  min-block-size: 9rem;
+}
+
+.guide-definition-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  inline-size: 100%;
+  margin-block-start: var(--space-l);
+  padding: 1px;
+  background: var(--line);
+}
+
+.guide-definition {
+  position: relative;
+  min-inline-size: 0;
+  padding: var(--space-l);
+  border-block-start: 0.3rem solid var(--guide-accent);
+  background: var(--paper-bright);
+}
+
+.guide-page main > .section .guide-definition > h3 {
+  max-inline-size: 24ch;
+  margin: 0;
+  font-size: clamp(1.4rem, 1.22rem + 0.65vw, 2rem);
+  line-height: 1.05;
+}
+
+.guide-page main > .section.guide-content-section .default-content-wrapper .guide-definition > h3 + p {
+  margin-block-start: var(--space-m);
+  color: var(--ink-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.guide-page main > .section.guide-content-section .default-content-wrapper .guide-definition > p + p {
+  margin-block-start: var(--space-s);
+}
+
+.guide-note {
+  position: relative;
+  max-inline-size: var(--reading-max);
+  margin-block-start: var(--space-xl);
+  padding: var(--space-l);
+  border-inline-start: 0.35rem solid var(--guide-accent);
+  background: color-mix(in oklab, var(--guide-accent) 8%, var(--paper-bright));
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+}
+
+.guide-quote {
+  position: relative;
+  max-inline-size: 20ch;
+  margin-block-start: var(--space-xl);
+  padding-block: var(--space-xl);
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.guide-quote::before {
+  content: "“";
+  display: block;
+  color: var(--guide-accent);
+  font-size: 1.5em;
+  line-height: 0.5;
+}
+
+.guide-code {
+  max-inline-size: var(--guide-wide);
+  margin-block-start: var(--space-l);
+  border-color: var(--line-dark);
+  border-block-start: 0.35rem solid var(--guide-accent);
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.guide-page main :not(pre) > code {
+  border: 1px solid var(--line);
+  padding: 0.08em 0.32em;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.guide-page main > .guide-continuation {
+  min-block-size: 28rem;
+  display: grid;
+  align-items: center;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.guide-page main > .section.guide-continuation > .default-content-wrapper {
+  max-inline-size: var(--reading-max);
+}
+
+.guide-page main > .section.guide-continuation h2 {
+  color: var(--paper-bright);
+}
+
+
+
 .guide-rail {
   inline-size: min(calc(100% - 2rem), var(--content-max));
   margin: var(--space-m) auto 0;
@@ -244,12 +519,20 @@
   text-transform: uppercase;
 }
 
-.guide-pager strong {
+.guide-pager a:any-link strong {
   max-inline-size: 20ch;
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-m);
   letter-spacing: -0.025em;
   line-height: 1.05;
+}
+
+.guide-page main > .guide-continuation a:any-link {
+  color: var(--paper-bright);
+}
+
+.guide-page main > .guide-continuation a:hover {
+  color: var(--signal);
 }
 
 @media (width >= 900px) {
@@ -311,6 +594,24 @@
 
   .guide-page main > .section:not(:first-of-type) > div {
     padding-inline-start: 20rem;
+  }
+
+  .guide-content-list-unordered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-definition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-page main > .section .guide-content-list-ordered > li {
+    padding-inline-start: 6rem;
+  }
+
+  .guide-page main > .section .guide-content-list-ordered > li::before {
+    inset-inline-start: var(--space-l);
+    font-size: var(--heading-font-size-m);
+    letter-spacing: -0.04em;
   }
 
   .guide-pager {
