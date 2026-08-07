@@ -1,0 +1,334 @@
+/*
+ * AEM, Reframed — route-specific guide shell
+ * Loaded eagerly only for chapter pages.
+ */
+
+/* Guide shell: one progressive migration path, not ten disconnected pages. */
+.guide-page main {
+  overflow: visible;
+}
+
+.guide-breadcrumb {
+  position: relative;
+  z-index: 4;
+  border-block-end: 1px solid var(--line-dark);
+  background: var(--ink);
+  color: rgb(251 250 246 / 62%);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.guide-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  inline-size: min(calc(100% - 2rem), var(--content-max));
+  margin-inline: auto;
+  padding: 0.7rem 0;
+  list-style: none;
+}
+
+.guide-breadcrumb li:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: 0.55rem;
+  color: rgb(251 250 246 / 28%);
+}
+
+.guide-breadcrumb a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-breadcrumb a:hover {
+  color: var(--signal);
+}
+
+.guide-page main > .section:first-of-type {
+  min-block-size: min(44rem, calc(78svh - var(--nav-height)));
+  display: grid;
+  align-items: end;
+  padding-block: var(--space-xl);
+  background:
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    radial-gradient(circle at 82% 25%, rgb(108 229 255 / 15%), transparent 22rem),
+    var(--ink);
+  background-size: 4rem 4rem, 4rem 4rem, auto, auto;
+  color: var(--paper-bright);
+}
+
+.guide-page main > .section:first-of-type::after {
+  content: attr(data-chapter);
+  position: absolute;
+  inset-block-start: var(--space-l);
+  inset-inline-end: max(1rem, calc((100vw - var(--content-max)) / 2));
+  color: rgb(251 250 246 / 5%);
+  font-family: var(--heading-font-family);
+  font-size: clamp(8rem, 26vw, 24rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.72;
+}
+
+.guide-page main > .section:first-of-type .default-content-wrapper {
+  max-inline-size: 66rem;
+}
+
+.guide-page main > .section:first-of-type h1 {
+  max-inline-size: 12ch;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+}
+
+.guide-page main > .section:first-of-type h1::after {
+  content: "_";
+  color: var(--signal);
+}
+
+.guide-page main > .section:first-of-type p:not(:first-child) {
+  max-inline-size: 48rem;
+  color: rgb(251 250 246 / 72%);
+}
+
+.guide-page main > .section:first-of-type p:nth-of-type(2) {
+  margin-block-start: var(--space-l);
+  color: var(--signal);
+  font-family: var(--heading-font-family);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.guide-page main > .section:not(:first-of-type) {
+  padding-block: var(--space-xl);
+  border-block-end: 1px solid var(--line);
+}
+
+.guide-page main > .section:not(:first-of-type) .default-content-wrapper {
+  max-inline-size: var(--reading-max);
+}
+
+.guide-page main > .section:not(:first-of-type) h2 {
+  max-inline-size: 14ch;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+}
+
+.guide-page main > .section:not(:first-of-type) h3 {
+  max-inline-size: 28ch;
+  margin-block-start: var(--space-l);
+  font-size: clamp(1.45rem, 2.8vw, 2.25rem);
+  line-height: 1.05;
+}
+
+.guide-page main > .section:not(:first-of-type) :is(p, li) {
+  max-inline-size: 68ch;
+}
+
+.guide-page main > .section:not(:first-of-type) :is(ul, ol) {
+  display: grid;
+  gap: var(--space-s);
+  margin-block-start: var(--space-m);
+  padding-inline-start: 1.4rem;
+}
+
+.guide-page main > .section:not(:first-of-type) li::marker {
+  color: var(--signal-deep);
+  font-family: var(--mono-font-family);
+  font-weight: 700;
+}
+
+.guide-rail {
+  inline-size: min(calc(100% - 2rem), var(--content-max));
+  margin: var(--space-m) auto 0;
+  font-size: var(--body-font-size-s);
+}
+
+.guide-chapters {
+  border: 1px solid var(--line);
+  background: var(--paper-bright);
+}
+
+.guide-chapters summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  color: var(--ink);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.guide-chapters summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-chapters summary span:last-child {
+  color: var(--ink-muted);
+}
+
+.guide-chapters ol,
+.guide-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-chapters a:any-link {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: var(--space-s);
+  padding: 0.65rem var(--space-m);
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.guide-chapters a span:first-child {
+  color: var(--ink-muted);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+}
+
+.guide-chapters a:hover,
+.guide-chapters a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.guide-chapters a[aria-current="page"] span:first-child {
+  color: var(--signal);
+}
+
+.guide-toc {
+  display: none;
+}
+
+.guide-pager {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  inline-size: min(calc(100% - 2rem), var(--content-max));
+  margin: var(--space-xl) auto;
+  border: 1px solid var(--line);
+}
+
+.guide-pager a:any-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-block-size: 10rem;
+  padding: var(--space-l);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.guide-pager a:hover {
+  background: var(--signal);
+}
+
+.guide-pager a:any-link + a:any-link {
+  border-block-start: 1px solid var(--line);
+}
+
+.guide-pager a:any-link span:first-child {
+  color: var(--ink-muted);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.guide-pager strong {
+  max-inline-size: 20ch;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+@media (width >= 900px) {
+  .guide-breadcrumb ol,
+  .guide-rail,
+  .guide-pager {
+    inline-size: min(calc(100% - 5rem), var(--content-max));
+  }
+
+  .guide-rail {
+    position: sticky;
+    inset-block-start: calc(var(--nav-height) + var(--space-m));
+    z-index: 5;
+    block-size: 0;
+    margin-block-start: 0;
+  }
+
+  .guide-chapters,
+  .guide-toc {
+    inline-size: 16rem;
+  }
+
+  .guide-chapters ol {
+    max-block-size: min(42vh, 23rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .guide-toc {
+    display: block;
+    margin-block-start: var(--space-l);
+    padding-inline: var(--space-m);
+  }
+
+  .guide-toc > p {
+    margin-block-end: var(--space-s);
+    color: var(--ink-muted);
+    font-family: var(--mono-font-family);
+    font-size: var(--body-font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .guide-toc li + li {
+    margin-block-start: 0.45rem;
+  }
+
+  .guide-toc a:any-link {
+    color: var(--ink-muted);
+    font-size: var(--body-font-size-xs);
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .guide-toc a:hover {
+    color: var(--link-color);
+  }
+
+  .guide-page main > .section:not(:first-of-type) > div {
+    padding-inline-start: 20rem;
+  }
+
+  .guide-pager {
+    padding-inline-start: 20rem;
+    border: 0;
+  }
+
+  .guide-pager a:any-link {
+    border: 1px solid var(--line);
+  }
+
+  .guide-pager a:any-link + a:any-link {
+    border-block-start: 1px solid var(--line);
+    border-inline-start: 0;
+  }
+
+  .guide-pager-next {
+    text-align: end;
+    align-items: end;
+  }
+}

@@ -35,21 +35,27 @@ Every major topic is considered through four lenses:
 - **What to unlearn carefully** — assumptions tied to a particular mechanism
   rather than the underlying problem.
 
-## Initial information architecture
+## Information architecture
 
-- **Start Here** — orientation and the promise that practitioners are not
-  starting over.
-- **Mental Models** — repository to documents, components to blocks, and
-  replication to explicit content and delivery operations.
-- **Concept Bridge** — careful mappings labeled as comparable, redistributed,
-  absent, or emerging.
-- **Operations** — scope, dependencies, preview, publication, failure,
-  verification, and recovery.
-- **Honest Comparisons** — scenario-based comparisons without checkbox
-  theater.
-- **Field Notes** — first-person observations from the transition.
-- **Translation Lab** — practical DA CLI and EDS exercises.
-- **Glossary** — shared words, different meanings, and explicit non-equivalents.
+The site is one progressive mental-migration guide: **ten chapters, with no
+implied knowledge**. It begins by installing the vocabulary, follows a request
+through the new delivery architecture, remaps content and component models,
+then moves through authoring, deployment, operations, trade-offs, practice,
+and a two-way glossary.
+
+Every chapter participates in the same reader journey:
+
+- a breadcrumb back to the field guide;
+- a complete, ordered chapter rail sourced from the authored navigation;
+- an in-page table of contents derived from chapter headings;
+- explicit previous and next chapter links;
+- authored continuation links that remain useful without JavaScript.
+
+The Configuration Service owns the `chapters` query index at
+`/query-index.json`. The authored navigation remains the critical source for
+chapter order because public query indexes reflect published content, not
+source or preview state. The index supports discovery and future guide-hub
+listings after publication and rebuild.
 
 ## Content and implementation boundary
 

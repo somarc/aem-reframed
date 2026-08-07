@@ -9,6 +9,25 @@ header .nav-wrapper {
   backdrop-filter: blur(1rem);
 }
 
+header .skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--mono-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+header .skip-link:focus {
+  transform: translateY(0);
+}
+
 header nav {
   display: grid;
   grid-template:
@@ -43,6 +62,10 @@ header nav a:any-link {
 
 header nav a:hover,
 header nav a:focus-visible {
+  color: var(--signal);
+}
+
+header nav a[aria-current="page"] {
   color: var(--signal);
 }
 
@@ -191,7 +214,23 @@ header .nav-tools a::after {
   color: var(--signal);
 }
 
-@media (width >= 56.25em) {
+header nav .nav-drop-toggle {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+header nav .nav-drop[aria-expanded="false"] > ul {
+  display: none;
+}
+
+@media (width >= 900px) {
   header nav {
     display: flex;
     gap: var(--space-l);
@@ -241,15 +280,42 @@ header .nav-tools a::after {
     cursor: pointer;
   }
 
+  header nav .nav-sections .nav-drop-toggle::after {
+    content: "+";
+    margin-inline-start: 0.5rem;
+    color: var(--signal);
+  }
+
+  header nav .nav-sections .nav-drop-toggle[aria-expanded="true"]::after {
+    content: "−";
+  }
+
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
     display: none;
     position: absolute;
     inset-block-start: 150%;
-    inset-inline-start: -1rem;
-    inline-size: 13rem;
-    padding: 1rem;
+    inset-inline-start: -8rem;
+    inline-size: 22rem;
+    max-block-size: min(70vh, 34rem);
+    padding: 0.7rem;
+    border: 1px solid var(--line-dark);
     background: var(--ink-soft);
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     white-space: initial;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul a {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    line-height: 1.25;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul a:hover,
+  header nav .nav-sections .default-content-wrapper > ul > li > ul a[aria-current="page"] {
+    background: var(--signal);
+    color: var(--ink);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded="true"] > ul {

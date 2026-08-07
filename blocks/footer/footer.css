@@ -74,7 +74,7 @@ footer .footer a:hover {
   color: var(--signal);
 }
 
-@media (width >= 56.25em) {
+@media (width >= 900px) {
   footer .footer > div {
     inline-size: min(calc(100% - 5rem), var(--content-max));
   }

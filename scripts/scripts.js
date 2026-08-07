@@ -117,6 +117,163 @@ function decorateSectionIds(main) {
 }
 
 /**
+ * Returns a stable path for comparing authored and indexed links.
+ * @param {string} value A URL or path
+ * @returns {string} The normalized pathname
+ */
+function normalizePath(value) {
+  const path = new URL(value, window.location).pathname;
+  return path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+}
+
+/**
+ * Creates a stable in-page id without coupling guide content to authored ids.
+ * @param {string} value Heading text
+ * @returns {string} A URL-safe id
+ */
+function toGuideId(value) {
+  return value.toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+/**
+ * Adds route-level guide semantics and a breadcrumb before header loading.
+ * @param {HTMLElement} main The main element
+ */
+function decorateGuidePage(main) {
+  if (main !== document.querySelector('main') || !window.location.pathname.startsWith('/guide/')) return;
+
+  document.body.classList.add('guide-page');
+  const intro = main.querySelector(':scope > .section');
+  const kicker = intro?.querySelector('.default-content-wrapper > p:first-child')?.textContent.trim();
+  const chapter = kicker?.match(/Chapter\s+(\d+)/i)?.[1];
+  if (chapter) {
+    document.body.dataset.chapter = chapter;
+    intro.dataset.chapter = chapter;
+  }
+
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'guide-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  breadcrumb.innerHTML = `<ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/#field-guide">Field guide</a></li>
+    <li aria-current="page">${chapter ? `Chapter ${chapter}` : 'Guide'}</li>
+  </ol>`;
+  main.prepend(breadcrumb);
+}
+
+/**
+ * Reads the chapter sequence from the authored global navigation.
+ * @param {HTMLElement} header The loaded site header
+ * @returns {Array} Chapter records
+ */
+function getAuthoredChapters(header) {
+  return [...header.querySelectorAll('.nav-sections a[href^="/guide/"]')]
+    .map((link) => {
+      const match = link.textContent.trim().match(/^(\d+)\s*·\s*(.+)$/);
+      return match ? {
+        path: normalizePath(link.href),
+        number: Number.parseInt(match[1], 10),
+        label: match[2],
+      } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.number - b.number);
+}
+
+/**
+ * Builds the chapter rail, local table of contents, and previous/next links.
+ * @param {HTMLElement} main The main element
+ * @param {HTMLElement} header The loaded site header
+ */
+async function decorateGuideNavigation(main, header) {
+  if (!document.body.classList.contains('guide-page')) return;
+
+  const chapters = getAuthoredChapters(header);
+  const currentPath = normalizePath(window.location.pathname);
+  const currentIndex = chapters.findIndex(({ path }) => path === currentPath);
+  if (!chapters.length || currentIndex < 0) return;
+
+  header.querySelectorAll(`a[href="${currentPath}"]`).forEach((link) => {
+    link.setAttribute('aria-current', 'page');
+  });
+
+  const rail = document.createElement('aside');
+  rail.className = 'guide-rail';
+  rail.setAttribute('aria-label', 'Guide navigation');
+
+  const chapterNav = document.createElement('details');
+  chapterNav.className = 'guide-chapters';
+  chapterNav.open = window.matchMedia('(min-width: 900px)').matches;
+  const summary = document.createElement('summary');
+  summary.innerHTML = `<span>Migration path</span><span>${String(currentIndex + 1).padStart(2, '0')} / ${chapters.length}</span>`;
+  chapterNav.append(summary);
+
+  const chapterList = document.createElement('ol');
+  chapters.forEach(({ path, number, label }, index) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = path;
+    link.innerHTML = `<span>${String(number).padStart(2, '0')}</span><span>${label}</span>`;
+    if (index === currentIndex) link.setAttribute('aria-current', 'page');
+    item.append(link);
+    chapterList.append(item);
+  });
+  chapterNav.append(chapterList);
+  rail.append(chapterNav);
+
+  const headings = [...main.querySelectorAll(':scope > .section:not(:first-of-type) h2')]
+    .filter((heading) => !heading.closest('.section:last-of-type'));
+  if (headings.length) {
+    const toc = document.createElement('nav');
+    toc.className = 'guide-toc';
+    toc.setAttribute('aria-label', 'On this page');
+    const title = document.createElement('p');
+    title.textContent = 'On this page';
+    const list = document.createElement('ol');
+    headings.forEach((heading) => {
+      heading.id = heading.id || toGuideId(heading.textContent);
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent;
+      item.append(link);
+      list.append(item);
+    });
+    toc.append(title, list);
+    rail.append(toc);
+  }
+
+  const intro = main.querySelector(':scope > .section');
+  intro.after(rail);
+
+  const pager = document.createElement('nav');
+  pager.className = 'guide-pager';
+  pager.setAttribute('aria-label', 'Adjacent chapters');
+  const previous = chapters[currentIndex - 1];
+  const next = chapters[currentIndex + 1];
+  if (previous) {
+    const link = document.createElement('a');
+    link.className = 'guide-pager-previous';
+    link.href = previous.path;
+    link.innerHTML = `<span>Previous chapter</span><strong>${String(previous.number).padStart(2, '0')} · ${previous.label}</strong>`;
+    pager.append(link);
+  }
+  if (next) {
+    const link = document.createElement('a');
+    link.className = 'guide-pager-next';
+    link.href = next.path;
+    link.innerHTML = `<span>Next chapter</span><strong>${String(next.number).padStart(2, '0')} · ${next.label}</strong>`;
+    pager.append(link);
+  }
+  main.append(pager);
+}
+
+/**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
  */
@@ -167,6 +324,7 @@ export function decorateMain(main) {
   decorateSectionIds(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateGuidePage(main);
 }
 
 /**
@@ -179,6 +337,9 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    if (document.body.classList.contains('guide-page')) {
+      await loadCSS(`${window.hlx.codeBasePath}/styles/guide.css`);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -198,10 +359,12 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  loadHeader(doc.querySelector('body > header'));
+  const header = doc.querySelector('body > header');
+  await loadHeader(header);
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  await decorateGuideNavigation(main, header);
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
