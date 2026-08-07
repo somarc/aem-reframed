@@ -81,7 +81,7 @@ body {
   color: var(--ink);
 }
 
-header {
+body > header {
   min-block-size: var(--nav-height);
   background: var(--ink);
 }

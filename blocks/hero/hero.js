@@ -20,11 +20,11 @@ function classifyRows(block) {
   [...block.children].forEach((row) => {
     const hasHeading = row.querySelector('h1, h2, h3');
     const mp4 = row.querySelector('a[href$=".mp4"]');
-    const picture = row.querySelector('picture');
+    const picture = row.querySelector('picture, img');
     if (!hasHeading && mp4) {
       videoLink = mp4;
     } else if (!hasHeading && picture && !row.textContent.trim()) {
-      poster = picture;
+      poster = picture.closest('picture') || picture;
     } else {
       content.push(row);
     }
