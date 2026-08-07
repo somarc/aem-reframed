@@ -16,6 +16,8 @@ main > .section.hero-container > div.hero-wrapper {
 }
 
 .hero {
+  --focus-ring: var(--signal);
+
   position: relative;
   display: grid;
   align-items: end;
