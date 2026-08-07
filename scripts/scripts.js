@@ -167,6 +167,77 @@ function decorateGuidePage(main) {
 }
 
 /**
+ * Turns recurring default-content structures into an editorial system while
+ * keeping the authored document as ordinary headings, paragraphs, and lists.
+ * @param {HTMLElement} main The main element
+ */
+function decorateGuideContent(main) {
+  if (!document.body.classList.contains('guide-page')) return;
+
+  const sections = [...main.querySelectorAll(':scope > .section')];
+  sections.slice(1).forEach((section, sectionIndex) => {
+    const wrapper = section.querySelector(':scope > .default-content-wrapper');
+    if (!wrapper || wrapper.querySelector('.metadata')) return;
+
+    const kicker = wrapper.querySelector(':scope > p:first-child');
+    const heading = wrapper.querySelector(':scope > h2');
+    if (!heading) return;
+
+    const kickerText = kicker?.textContent.trim().toLowerCase();
+    if (kickerText === 'continue') {
+      section.classList.add('guide-continuation');
+      return;
+    }
+
+    section.classList.add('guide-content-section');
+    section.dataset.guideTone = ['signal', 'electric', 'ember'][sectionIndex % 3];
+    section.style.setProperty('--guide-section-number', `"${String(sectionIndex + 1).padStart(2, '0')}"`);
+
+    const lead = heading.nextElementSibling?.matches('p:not(.button-wrapper)')
+      ? heading.nextElementSibling
+      : null;
+    const sectionHeader = document.createElement('header');
+    sectionHeader.className = 'guide-section-header';
+    wrapper.prepend(sectionHeader);
+    if (kicker) sectionHeader.append(kicker);
+    sectionHeader.append(heading);
+    if (lead) sectionHeader.append(lead);
+
+    wrapper.querySelectorAll(':scope > ul, :scope > ol').forEach((list) => {
+      list.classList.add('guide-content-list');
+      list.classList.add(list.matches('ol') ? 'guide-content-list-ordered' : 'guide-content-list-unordered');
+      [...list.children].forEach((item, itemIndex) => {
+        item.dataset.item = String(itemIndex + 1).padStart(2, '0');
+      });
+      const note = list.nextElementSibling;
+      if (note?.matches('p:not(.button-wrapper)')) note.classList.add('guide-note');
+    });
+
+    const subheads = [...wrapper.querySelectorAll(':scope > h3')];
+    if (subheads.length) {
+      const definitionGrid = document.createElement('div');
+      definitionGrid.className = 'guide-definition-grid';
+      subheads[0].before(definitionGrid);
+      subheads.forEach((subhead) => {
+        const definition = document.createElement('section');
+        definition.className = 'guide-definition';
+        let sibling = subhead.nextElementSibling;
+        definition.append(subhead);
+        while (sibling?.matches('p:not(.button-wrapper)')) {
+          const next = sibling.nextElementSibling;
+          definition.append(sibling);
+          sibling = next;
+        }
+        definitionGrid.append(definition);
+      });
+    }
+
+    wrapper.querySelectorAll(':scope > blockquote').forEach((quote) => quote.classList.add('guide-quote'));
+    wrapper.querySelectorAll(':scope > pre').forEach((pre) => pre.classList.add('guide-code'));
+  });
+}
+
+/**
  * Reads the chapter sequence from the authored global navigation.
  * @param {HTMLElement} header The loaded site header
  * @returns {Array} Chapter records
@@ -325,6 +396,7 @@ export function decorateMain(main) {
   decorateBlocks(main);
   decorateButtons(main);
   decorateGuidePage(main);
+  decorateGuideContent(main);
 }
 
 /**
