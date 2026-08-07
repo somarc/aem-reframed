@@ -104,6 +104,19 @@ function buildAutoBlocks(main) {
 }
 
 /**
+ * Assigns anchor ids to sections from `id` section-metadata values,
+ * so in-page links like /#field-guide resolve after decoration.
+ * @param {Element} main The container element
+ */
+function decorateSectionIds(main) {
+  main.querySelectorAll('.section[data-id]').forEach((section) => {
+    if (!document.getElementById(section.dataset.id)) {
+      section.id = section.dataset.id;
+    }
+  });
+}
+
+/**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
  */
@@ -151,6 +164,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionIds(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
