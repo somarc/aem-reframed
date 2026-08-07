@@ -231,6 +231,46 @@ button.button:focus-visible {
   color: var(--ink);
 }
 
+a.button.primary:any-link,
+button.button.primary,
+a.button.accent:any-link,
+button.button.accent {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--ink);
+}
+
+a.button.accent:any-link,
+button.button.accent {
+  box-shadow: 0 0 2rem rgb(216 255 62 / 35%);
+}
+
+a.button.primary:hover,
+a.button.primary:focus-visible,
+button.button.primary:hover,
+button.button.primary:focus-visible,
+a.button.accent:hover,
+a.button.accent:focus-visible,
+button.button.accent:hover,
+button.button.accent:focus-visible {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--ink);
+  box-shadow: 0 0 2.5rem rgb(216 255 62 / 45%);
+}
+
+main > .section.closing-question a.button.primary:any-link {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--signal);
+}
+
+main > .section.closing-question a.button.primary:hover,
+main > .section.closing-question a.button.primary:focus-visible {
+  background: transparent;
+  color: var(--ink);
+}
+
 a.button[aria-disabled="true"],
 button.button:disabled {
   cursor: not-allowed;
@@ -287,80 +327,6 @@ main > .section .default-content-wrapper > p:first-child:not(.button-wrapper)::b
 
 main .section-metadata {
   display: none;
-}
-
-main > .section.hero {
-  display: grid;
-  align-items: end;
-  min-block-size: calc(100svh - var(--nav-height));
-  padding-block: var(--space-xl);
-  background:
-    linear-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 6%) 1px, transparent 1px),
-    radial-gradient(circle at 78% 38%, rgb(108 229 255 / 17%), transparent 25rem),
-    var(--ink);
-  background-size: 4rem 4rem, 4rem 4rem, auto, auto;
-  color: var(--paper-bright);
-}
-
-main > .section.hero::before {
-  content: "01 / REFRAME";
-  position: absolute;
-  inset-block-start: var(--space-l);
-  inset-inline-end: clamp(1rem, 4vw, 5rem);
-  color: rgb(255 255 255 / 40%);
-  font-family: var(--mono-font-family);
-  font-size: var(--body-font-size-xs);
-  letter-spacing: 0.1em;
-  writing-mode: vertical-rl;
-}
-
-main > .section.hero::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 12%;
-  inset-inline-end: -12rem;
-  inline-size: clamp(20rem, 45vw, 46rem);
-  aspect-ratio: 1;
-  border: 1px solid rgb(108 229 255 / 38%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5rem rgb(108 229 255 / 4%), 0 0 0 10rem rgb(108 229 255 / 2%);
-}
-
-main > .section.hero .default-content-wrapper {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-m);
-  align-items: end;
-}
-
-main > .section.hero h1 {
-  max-inline-size: 9ch;
-  color: var(--paper-bright);
-}
-
-main > .section.hero h1::after {
-  content: "_";
-  color: var(--signal);
-}
-
-main > .section.hero .default-content-wrapper > p:nth-of-type(2) {
-  max-inline-size: 28ch;
-  color: var(--signal);
-  font-family: var(--heading-font-family);
-  font-size: clamp(1.45rem, 2.7vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-main > .section.hero .default-content-wrapper > p:nth-of-type(3) {
-  max-inline-size: 42rem;
-  color: rgb(251 250 246 / 72%);
-}
-
-main > .section.hero a:any-link {
-  color: inherit;
 }
 
 main > .section.principles {
@@ -547,30 +513,10 @@ main > .section.closing-question a.button:any-link {
     inline-size: min(calc(100% - 5rem), var(--content-max));
   }
 
-  main > .section.hero .default-content-wrapper {
-    grid-template-columns: minmax(0, 1.6fr) minmax(20rem, 0.75fr);
-  }
 
-  main > .section.hero .default-content-wrapper > p:first-child,
-  main > .section.hero h1,
-  main > .section.hero .button-wrapper {
-    grid-column: 1;
-  }
 
-  main > .section.hero .default-content-wrapper > p:nth-of-type(2),
-  main > .section.hero .default-content-wrapper > p:nth-of-type(3) {
-    grid-column: 2;
-  }
 
-  main > .section.hero .default-content-wrapper > p:nth-of-type(2) {
-    grid-row: 2;
-    align-self: end;
-  }
 
-  main > .section.hero .default-content-wrapper > p:nth-of-type(3) {
-    grid-row: 3 / span 2;
-    align-self: start;
-  }
 
   main > .section.experience .default-content-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.8fr);
