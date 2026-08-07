@@ -195,7 +195,7 @@ summary:focus-visible {
 }
 
 /* The focus ring adapts to surface tone: ink on paper, signal on ink. */
-header,
+body > header,
 footer,
 main > .section.operations {
   --focus-ring: var(--signal);

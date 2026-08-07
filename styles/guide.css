@@ -8,6 +8,7 @@
   --guide-wide: 62rem;
   --guide-accent: var(--signal-deep);
 
+  position: relative;
   overflow: visible;
 }
 
@@ -419,12 +420,13 @@
   color: var(--paper-bright);
 }
 
-
-
 .guide-rail {
+  font-size: var(--body-font-size-s);
+}
+
+.guide-rail-inner {
   inline-size: min(calc(100% - 2rem), var(--content-max));
   margin: var(--space-m) auto 0;
-  font-size: var(--body-font-size-s);
 }
 
 .guide-chapters {
@@ -544,22 +546,35 @@
 
 @media (width >= 900px) {
   .guide-breadcrumb ol,
-  .guide-rail,
+  .guide-rail-inner,
   .guide-pager {
     inline-size: min(calc(100% - 5rem), var(--content-max));
   }
 
+  /*
+   * The rail aside is an absolute, hit-transparent track whose height is set
+   * by script to end at the continuation section. The inner column is the
+   * sticky element, so its travel stops with the chapter content instead of
+   * riding into the dark closing sections and footer.
+   */
   .guide-rail {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 5;
+    block-size: var(--rail-track-size, auto);
+    pointer-events: none;
+  }
+
+  .guide-rail-inner {
     position: sticky;
     inset-block-start: calc(var(--nav-height) + var(--space-m));
-    z-index: 5;
-    block-size: 0;
     margin-block-start: 0;
   }
 
   .guide-chapters,
   .guide-toc {
     inline-size: 16rem;
+    pointer-events: auto;
   }
 
   .guide-chapters ol {

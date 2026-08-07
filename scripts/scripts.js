@@ -276,6 +276,9 @@ async function decorateGuideNavigation(main, header) {
   const rail = document.createElement('aside');
   rail.className = 'guide-rail';
   rail.setAttribute('aria-label', 'Guide navigation');
+  const railInner = document.createElement('div');
+  railInner.className = 'guide-rail-inner';
+  rail.append(railInner);
 
   const chapterNav = document.createElement('details');
   chapterNav.className = 'guide-chapters';
@@ -299,7 +302,7 @@ async function decorateGuideNavigation(main, header) {
     chapterList.append(item);
   });
   chapterNav.append(chapterList);
-  rail.append(chapterNav);
+  railInner.append(chapterNav);
 
   const headings = [...main.querySelectorAll(':scope > .section:not(:first-of-type) h2')]
     .filter((heading) => !heading.closest('.section:last-of-type'));
@@ -320,7 +323,7 @@ async function decorateGuideNavigation(main, header) {
       list.append(item);
     });
     toc.append(title, list);
-    rail.append(toc);
+    railInner.append(toc);
   }
 
   const intro = main.querySelector(':scope > .section');
@@ -346,6 +349,16 @@ async function decorateGuideNavigation(main, header) {
     pager.append(link);
   }
   main.append(pager);
+
+  // The rail is an absolute zero-cost track; size it so the sticky inner
+  // column stops with the chapter content instead of riding into the dark
+  // continuation section and footer.
+  const railStop = main.querySelector(':scope > .section.guide-continuation') || pager;
+  const sizeRailTrack = () => {
+    const limit = railStop.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+    rail.style.setProperty('--rail-track-size', `${Math.max(0, Math.round(limit))}px`);
+  };
+  new ResizeObserver(sizeRailTrack).observe(main);
 }
 
 /**
