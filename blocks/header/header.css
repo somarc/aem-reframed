@@ -272,6 +272,7 @@ header nav .nav-drop[aria-expanded="false"] > ul {
   }
 
   header nav[aria-expanded="true"] {
+    align-items: center;
     min-block-size: var(--nav-height);
     overflow: visible;
   }
